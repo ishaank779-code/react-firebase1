@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { getAuth, signInWithEmailAndPassword , signInWithPopup , GoogleAuthProvider , FacebookAuthProvider , TwitterAuthProvider } from "firebase/auth";
+import { getAuth, signInWithEmailAndPassword , signInWithPopup , GoogleAuthProvider , FacebookAuthProvider , TwitterAuthProvider ,GithubAuthProvider} from "firebase/auth";
 import {app} from "../Firebase";
 import { useNavigate } from 'react-router-dom';
+
 
 
 
@@ -59,6 +60,17 @@ const handlesubmit = (event)=>{
 
 
     }
+     const loginwithgithub =()=>{
+        const auth = getAuth(app)
+        const provider = new GithubAuthProvider
+        signInWithPopup(auth,provider)
+        .then((result)=>{
+            console.log(result)
+        })
+        .catch(err =>{
+            console.log(err)
+        })
+    }
     return(
         <>
          <h1>login</h1>
@@ -71,6 +83,7 @@ const handlesubmit = (event)=>{
    <button type="button" onClick={loginwithgoogle} >login with google</button>
    <button type="button" onClick={Loginwithfacebook}>Login with facebook</button>
    <button type="button" onClick={loginwithtwitter}>Login with twitter</button>
+    <button type="button" onClick={loginwithgithub}>Login with Github</button>
         </>
     )
 }
